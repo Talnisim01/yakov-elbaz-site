@@ -222,7 +222,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 .contact-sub a{border-bottom:1px solid var(--line-strong);transition:color .3s,border-color .3s}
 .contact-sub a:hover{color:var(--foreground);border-color:var(--accent)}
 .foot{margin-top:var(--section);border-top:1px solid var(--line);padding:3rem 0;display:grid;gap:2.5rem}
-@media (min-width:1024px){.foot{grid-template-columns:repeat(12,minmax(0,1fr))}.foot .c6{grid-column:span 6}.foot .c3{grid-column:span 3}.foot .copy{text-align:left}}
+@media (min-width:1024px){.foot{grid-template-columns:repeat(12,minmax(0,1fr))}.foot .c6{grid-column:span 6}.foot .c3{grid-column:span 3}.foot .credit{display:inline-flex;align-items:center;gap:.6rem;margin-top:.9rem;font-size:.95rem;letter-spacing:0;color:#b9b7ae;transition:color .3s;direction:rtl}.credit img{height:1.15rem;width:auto}.credit b{color:var(--foreground);font-family:"Inter","Heebo",sans-serif;font-weight:700}.credit:hover{color:var(--foreground)}.credit-wrap{display:flex;flex-direction:column}
+@media (min-width:1024px){.credit-wrap{align-items:flex-end}}
+.copy{text-align:left}}
 .sig-logo{width:20rem;height:auto;display:block}
 .sig{font-family:var(--font-display);font-weight:700;font-size:var(--fs-h1);line-height:1}
 .social a{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted);transition:color .3s}
@@ -441,7 +443,9 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
           <li><a data-link="whatsapp" href="https://wa.me/972525465118" target="_blank" rel="noreferrer noopener">וואטסאפ</a></li>
         </ul>
       </nav>
-      <p class="c3 copy">© <span id="yr">2026</span> יעקב אלבז<br>נבנה ע״י Digital Frame</p>
+      <div class="c3 copy credit-wrap"><span>© <span id="yr">2026</span> יעקב אלבז</span>
+        <a class="credit" href="https://www.digitalframe.co.il/" target="_blank" rel="noopener">עיצוב ופיתוח האתר <img src="media/df-icon.png" alt="" width="40" height="20"> <b>Digital Frame</b></a>
+      </div>
     </div>
   </footer>
 </main>
