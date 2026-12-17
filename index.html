@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>יעקב אלבז · מספרת גברים באזור</title>
+<meta name="description" content="יעקב אלבז – מספרת גברים באזור. פיידים, תספורות גברים וילדים, צבע ועיצובים. קובעים תור בקליק.">
+<meta property="og:title" content="יעקב אלבז · מספרת גברים באזור">
+<meta property="og:description" content="פיידים, עיצובים, צבע ותספורות ילדים. קובעים תור בקליק.">
+<meta property="og:image" content="media/w1.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Heebo:wght@400;500;600;700&family=Anton&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="media/portrait.webp">
+<style>
+:root{
+  --background:#08080a;--foreground:#f3f1ea;--surface:#111114;--surface-2:#17171b;
+  --muted:#8f8e86;--line:rgba(243,241,234,.1);--line-strong:rgba(243,241,234,.22);
+  --accent:#ff3b1d;--accent-2:#ff6a3d;
+  --gutter:2.5rem;--section:9rem;
+  --font-display:"Karantina","Anton",sans-serif;
+  --font-sans:"Heebo",system-ui,sans-serif;
+  --expo:cubic-bezier(.16,1,.3,1);--quart:cubic-bezier(.165,.84,.44,1);
+  --fs-hero:28rem;--fs-mega:13rem;--fs-display:7.5rem;--fs-h1:5rem;--fs-h2:3.25rem;--fs-h3:1.75rem;
+  --fs-lead:1.375rem;--fs-body:1.0625rem;--fs-eyebrow:.8125rem;
+}
+html{font-size:16px;background:var(--background)}
+@media (max-width:1920px){html{font-size:.833333vw}}
+@media (max-width:1440px){html{font-size:1.111111vw}}
+@media (max-width:1024px){html{font-size:1.5625vw}}
+@media (max-width:640px){html{font-size:4.444444vw}:root{--gutter:16px;--section:6rem}}
+*{margin:0;padding:0;box-sizing:border-box}
+img,video{display:block;max-width:100%}
+ul,ol{list-style:none}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;appearance:none}
+body{background:var(--background);color:var(--foreground);font-family:var(--font-sans);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;overflow-x:hidden;font-size:var(--fs-body);line-height:1.6}
+::selection{background:var(--accent);color:var(--background)}
+html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!important}.lenis.lenis-stopped{overflow:hidden}
+.no-scroll{overflow:hidden}
+
+.eyebrow{display:flex;align-items:center;gap:.75rem;font-size:var(--fs-eyebrow);font-weight:500;letter-spacing:.08em;color:var(--muted);line-height:1.2}
+.eyebrow::before{content:"";width:.5rem;height:.5rem;border-radius:9999px;background:var(--accent);flex:none}
+.muted{color:var(--muted)}
+.accent{color:var(--accent)}
+.section{padding:var(--section) var(--gutter)}
+
+/* reveal primitives */
+.ln{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.ln>span{display:inline-block;transform:translateY(110%);opacity:0;transition:transform .9s var(--expo),opacity .9s var(--expo);transition-delay:var(--d,0ms)}
+.play .ln>span,.ln.play>span{transform:none;opacity:1}
+.reveal{opacity:0;transform:translateY(var(--y,24px));transition:opacity .56s var(--expo),transform .56s var(--expo);transition-delay:var(--d,0ms)}
+.reveal.in{opacity:1;transform:none}
+.letter{display:inline-block;transform:translateY(60%);opacity:0;transition:transform .9s var(--expo),opacity .9s var(--expo);transition-delay:var(--d,0ms)}
+.play .letter{transform:none;opacity:1}
+
+/* preloader */
+#preloader{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:.75rem;padding:var(--gutter);transition:transform .65s cubic-bezier(.22,1,.36,1)}
+#preloader::before{content:"";position:absolute;inset:0;z-index:-10;background:var(--background)}
+#preloader .pl-label{transition:opacity .3s ease}
+#preloader.fade .pl-label{opacity:0}
+#preloader.wipe{transform:translateY(-100%)}
+#preloader.done{pointer-events:none;visibility:hidden}
+.pl-brand{font-family:var(--font-display);font-weight:700;font-size:var(--fs-h3);line-height:1}
+.pl-count{font-family:var(--font-display);font-weight:700;font-size:var(--fs-display);line-height:1;font-variant-numeric:tabular-nums;direction:ltr}
+@media (min-width:640px){#preloader{flex-direction:row;align-items:flex-end;justify-content:space-between;gap:1rem}}
+
+/* nav */
+.site-nav{position:fixed;inset-inline:0;top:0;z-index:50;pointer-events:none}
+.site-nav nav{pointer-events:auto;display:flex;align-items:center;justify-content:space-between;padding:1.5rem var(--gutter);transition:background .4s ease,padding .4s ease}
+.site-nav.scrolled nav{background:rgba(8,8,10,.82);backdrop-filter:blur(10px);padding-top:1rem;padding-bottom:1rem}
+.logo{display:flex;align-items:center;gap:.75rem}
+.mono{display:grid;place-items:center;width:2.5rem;height:2.5rem;border-radius:9999px;border:1px solid var(--line-strong);font-weight:700;font-size:.95rem}
+.logo-name{display:none;font-size:var(--fs-eyebrow);font-weight:500;letter-spacing:.12em;color:var(--muted)}
+@media (min-width:640px){.logo-name{display:block}}
+.nav-links{display:none;align-items:center;gap:2.5rem}
+.nav-links a{position:relative;font-size:var(--fs-eyebrow);font-weight:500;letter-spacing:.12em;color:var(--muted);transition:color .3s}
+.nav-links a::after{content:"";position:absolute;bottom:-.25rem;inset-inline-start:0;height:1px;width:0;background:var(--accent);transition:width .35s var(--expo)}
+.nav-links a:hover{color:var(--foreground)}.nav-links a:hover::after{width:100%}
+.nav-cta{display:none;align-items:center;gap:.5rem;background:var(--accent);color:var(--background);font-weight:700;font-size:.95rem;padding:.7rem 1.4rem;border-radius:9999px;transition:transform .34s ease-out,background .34s}
+.nav-cta:hover{background:var(--accent-2);transform:translateX(-4px)}
+@media (min-width:768px){.nav-links,.nav-cta{display:flex}.burger{display:none!important}}
+.burger{width:2.75rem;height:2.75rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.375rem;position:relative;z-index:60}
+.burger i{display:block;height:.125rem;width:1.5rem;background:var(--foreground);transition:transform .4s var(--expo),opacity .3s}
+.burger.open i:nth-child(1){transform:translateY(.5rem) rotate(45deg)}
+.burger.open i:nth-child(2){opacity:0}
+.burger.open i:nth-child(3){transform:translateY(-.5rem) rotate(-45deg)}
+.m-menu{position:fixed;inset:0;z-index:55;background:var(--background);display:flex;flex-direction:column;justify-content:center;padding-inline:var(--gutter);opacity:0;pointer-events:none;transition:opacity .45s ease-out}
+.m-menu.open{opacity:1;pointer-events:auto}
+.m-menu ul{display:flex;flex-direction:column;gap:1rem}
+.m-menu a{display:block;font-family:var(--font-display);font-weight:700;font-size:var(--fs-h1);line-height:1;transform:translateY(48px);opacity:0;transition:transform .42s ease-out,opacity .42s ease-out;transition-delay:var(--d,0ms)}
+.m-menu.open a{transform:none;opacity:1}
+.m-menu a.m-cta{color:var(--accent)}
+
+/* hero */
+.hero{position:relative;display:flex;flex-direction:column;min-height:100svh;overflow:hidden}
+.hero-top{position:relative;z-index:30;display:flex;flex-direction:column;gap:2rem;padding:7rem var(--gutter) 0}
+@media (min-width:640px){.hero-top{flex-direction:row;align-items:flex-start;justify-content:space-between;padding-top:8rem}}
+.roles{font-family:var(--font-display);font-weight:700;line-height:1;font-size:2.6rem;display:flex;flex-wrap:wrap;gap:0 .6rem}
+.roles .ln{display:inline-block}
+@media (min-width:640px){.roles{font-size:var(--fs-h1);display:block}.roles .ln{display:block}}
+.hero-desc{max-width:26rem;display:flex;flex-direction:column;gap:1.25rem}
+@media (min-width:640px){.hero-desc{text-align:left;align-items:flex-end}}
+.hero-desc p{color:#b9b7ae;font-size:var(--fs-body)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.6rem;min-height:3.25rem;padding:0 1.6rem;border-radius:9999px;font-weight:700;font-size:1rem;transition:transform .34s ease-out,background .34s,border-color .34s,color .34s}
+.btn-accent{background:var(--accent);color:var(--background)}
+.btn-accent:hover{background:var(--accent-2);transform:translateX(-6px)}
+.btn-ghost{border:1px solid var(--line-strong);background:rgba(8,8,10,.45);backdrop-filter:blur(6px)}
+.btn-ghost:hover{border-color:var(--foreground)}
+.btn svg{width:1.15rem;height:1.15rem;flex:none}
+.btn-row{display:flex;flex-wrap:wrap;gap:.75rem}
+@media (min-width:640px){.btn-row{justify-content:flex-end}}
+.offer-chip{align-self:flex-start;display:inline-flex;align-items:center;gap:.5rem;font-size:var(--fs-eyebrow);letter-spacing:.08em;color:var(--foreground);border:1px dashed var(--line-strong);border-radius:9999px;padding:.45rem 1rem;background:rgba(8,8,10,.45)}
+.offer-chip b{color:var(--accent);font-weight:600}
+@media (min-width:640px){.offer-chip{align-self:flex-end}}
+
+.portrait-wrap{position:absolute;z-index:20;bottom:0;left:50%;transform:translateX(-50%);height:58vh;width:92vw;pointer-events:none}
+@media (min-width:640px){.portrait-wrap{width:48vw;height:84vh}}
+@media (min-width:1024px){.portrait-wrap{width:40vw;height:86vh}}
+.portrait-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 0 2.5rem rgba(255,59,29,.18)) drop-shadow(0 0 1px rgba(243,241,234,.35));opacity:0;transform:translateY(4%);transition:opacity 1.1s var(--expo),transform 1.1s var(--expo)}
+.hero.on .portrait-wrap img{opacity:1;transform:none}
+.hero-fade{position:absolute;inset-inline:0;bottom:0;z-index:21;height:22vh;background:linear-gradient(to bottom,transparent,#08080a);pointer-events:none}
+.hero-name{position:absolute;inset-inline:0;bottom:0;z-index:10;transform:translateY(7%);display:flex;flex-direction:column;align-items:center;font-family:var(--font-display);font-weight:700;line-height:.8;color:var(--accent);font-size:9.5rem;pointer-events:none}
+@media (min-width:640px){.hero-name{font-size:var(--fs-hero);flex-direction:row;justify-content:center;gap:4rem}}
+.hero-name .nl{display:block;white-space:nowrap}
+.scroll-cue{position:absolute;z-index:30;bottom:2rem;inset-inline-start:var(--gutter);display:flex;align-items:center;gap:.75rem;font-size:var(--fs-eyebrow);letter-spacing:.14em;color:var(--muted);opacity:0;transition:opacity .8s ease}
+.scroll-cue::before{content:"";width:2.5rem;height:1px;background:var(--accent)}
+.scroll-cue.in{opacity:1}
+@media (max-width:767px){.scroll-cue{display:none}}
+
+/* marquee */
+.marquee{overflow:hidden;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:2rem 0;direction:ltr}
+.mq-track{display:flex;width:max-content;flex-wrap:nowrap;animation:marquee 22s linear infinite}
+.mq-item{display:flex;align-items:center;font-family:var(--font-display);font-weight:700;font-size:var(--fs-h1);line-height:1;white-space:nowrap}
+.mq-item span{direction:rtl}
+.mq-item::after{content:"";margin-inline:2rem;width:.625rem;height:.625rem;border-radius:9999px;background:var(--accent)}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* why */
+.grid12{display:grid;gap:3rem}
+@media (min-width:1024px){.grid12{grid-template-columns:repeat(12,minmax(0,1fr));gap:var(--gutter)}.c6{grid-column:span 6}.c5{grid-column:span 5}.c7{grid-column:span 7}.c3{grid-column:span 3}}
+.h-sec{margin-top:1.5rem;font-family:var(--font-display);font-weight:700;line-height:.92;font-size:var(--fs-h1)}
+@media (min-width:640px){.h-sec{font-size:var(--fs-display)}}
+.lead{margin-top:2rem;max-width:46ch;font-size:var(--fs-lead);line-height:1.5;color:var(--muted)}
+.principles li{display:grid;grid-template-columns:auto 1fr;column-gap:1.5rem;border-top:1px solid var(--line);padding:2rem 0}
+.principles li:last-child{border-bottom:1px solid var(--line)}
+.p-num{font-size:var(--fs-h3);font-weight:600;font-variant-numeric:tabular-nums;color:var(--accent);line-height:1.15;direction:ltr}
+.principles h3{font-size:var(--fs-h3);font-weight:600;line-height:1.15}
+.principles p{margin-top:.75rem;max-width:44ch;color:var(--muted)}
+@media (min-width:1024px){.principles{padding-top:.5rem}}
+
+.head-row{display:flex;flex-direction:column;gap:1.5rem}
+@media (min-width:640px){.head-row{flex-direction:row;align-items:flex-end;justify-content:space-between}}
+.head-label{font-size:var(--fs-eyebrow);letter-spacing:.14em;color:var(--muted);direction:ltr}
+
+/* works */
+.works{margin-top:4rem;display:grid;column-gap:var(--gutter);row-gap:3.5rem}
+@media (min-width:768px){.works{grid-template-columns:repeat(2,minmax(0,1fr))}.works li:nth-child(even){margin-top:6rem}}
+@media (min-width:1024px){.works{grid-template-columns:repeat(3,minmax(0,1fr))}.works li:nth-child(even){margin-top:0}.works li:nth-child(3n+2){margin-top:6rem}}
+.work-meta{margin-top:1.25rem;border-top:1px solid var(--line);padding-top:1.1rem;display:flex;align-items:flex-start;justify-content:space-between;gap:1.5rem}
+.work-meta h3{font-size:var(--fs-h3);font-weight:600;line-height:1.15;transition:color .34s ease-out}
+.work:hover .work-meta h3{color:var(--accent)}
+.work-meta .tag{font-size:var(--fs-eyebrow);letter-spacing:.12em;color:var(--muted);flex:none;padding-top:.4rem}
+
+/* liquid image */
+.liquid{position:relative;overflow:hidden;border-radius:.125rem;background:radial-gradient(130% 130% at 30% 15%,var(--surface-2),var(--background))}
+.liquid .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.liquid .veil{position:absolute;inset:0;background:var(--background);mix-blend-mode:color;opacity:.88;transition:opacity .38s ease-out;pointer-events:none}
+.liquid .glow{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,color-mix(in srgb,var(--accent) 35%,transparent) 50%,transparent 70%);opacity:0;transition:opacity .34s ease-out;pointer-events:none}
+.liquid .vig{position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 120%,color-mix(in srgb,#08080a 70%,transparent),transparent 60%);pointer-events:none}
+.liquid:hover .veil{opacity:0}.liquid:hover .glow{opacity:1}
+@media (hover:none),(max-width:768px){.liquid .veil{opacity:0}}
+.liquid svg.flt{position:absolute;width:0;height:0}
+
+/* reels */
+.reels{margin-top:4rem;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+@media (min-width:1024px){.reels{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter)}}
+.reel{position:relative;aspect-ratio:9/16;overflow:hidden;border-radius:.75rem;background:var(--surface)}
+.reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.reel::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 1px var(--line);border-radius:inherit;pointer-events:none}
+@media (min-width:1024px){.reels li:nth-child(even){margin-top:4rem}}
+
+/* prices */
+.prices{margin-top:4rem;display:grid;border-top:1px solid var(--line)}
+.prices>div{display:flex;flex-direction:column;gap:1rem;border-bottom:1px solid var(--line);padding:2.5rem 0}
+.prices dd{font-family:var(--font-display);font-weight:700;font-size:var(--fs-display);line-height:1;transition:color .34s ease-out;direction:ltr;text-align:right}
+.prices>div:hover dd{color:var(--accent)}
+.prices dd.tbd{color:var(--muted);font-size:var(--fs-h1);direction:rtl}
+.prices dt{max-width:20ch;font-size:var(--fs-body);letter-spacing:.04em;color:var(--muted)}
+@media (min-width:640px){.prices{grid-template-columns:repeat(2,minmax(0,1fr))}.prices>div:nth-child(even){border-inline-start:1px solid var(--line);padding-inline-start:2rem}}
+@media (min-width:1024px){.prices{grid-template-columns:repeat(4,minmax(0,1fr))}.prices>div{padding:3rem 0}.prices>div:not(:nth-child(4n+1)){border-inline-start:1px solid var(--line);padding-inline-start:2rem}}
+
+/* hours */
+.hours li{display:flex;align-items:baseline;justify-content:space-between;gap:1.25rem;border-top:1px solid var(--line);padding:1.75rem 0}
+.hours li:last-child{border-bottom:1px solid var(--line)}
+.hours .day{font-size:var(--fs-h3);font-weight:600;line-height:1.15}
+.hours .time{font-family:var(--font-display);font-weight:700;font-size:var(--fs-h2);line-height:1;direction:ltr}
+.hours li.closed .day,.hours li.closed .time{color:var(--muted)}
+.loc{display:flex;flex-direction:column;gap:1.5rem}
+.loc .addr{font-size:var(--fs-h3);font-weight:600;line-height:1.3}
+.loc .btn-row{justify-content:flex-start}
+.loc-photo{aspect-ratio:16/11}
+
+/* contact */
+.big-link{display:inline-flex;align-items:baseline;gap:1rem;margin-top:3rem;font-size:var(--fs-h2);font-weight:700;line-height:1.1;transition:transform .34s ease-out,color .34s ease-out}
+@media (min-width:640px){.big-link{font-size:var(--fs-h1)}}
+.big-link .arr{color:var(--accent)}
+.big-link:hover{transform:translateX(-14px);color:var(--accent)}
+.contact-sub{margin-top:1.75rem;display:flex;flex-wrap:wrap;gap:.75rem 2rem;font-size:var(--fs-body);color:var(--muted)}
+.contact-sub a{border-bottom:1px solid var(--line-strong);transition:color .3s,border-color .3s}
+.contact-sub a:hover{color:var(--foreground);border-color:var(--accent)}
+.foot{margin-top:var(--section);border-top:1px solid var(--line);padding:3rem 0;display:grid;gap:2.5rem}
+@media (min-width:1024px){.foot{grid-template-columns:repeat(12,minmax(0,1fr))}.foot .c6{grid-column:span 6}.foot .c3{grid-column:span 3}.foot .copy{text-align:left}}
+.sig{font-family:var(--font-display);font-weight:700;font-size:var(--fs-h1);line-height:1}
+.social a{display:inline-flex;align-items:center;gap:.6rem;color:var(--muted);transition:color .3s}
+.social a::before{content:"";height:1px;width:0;background:var(--accent);transition:width .35s var(--expo)}
+.social a:hover{color:var(--foreground)}.social a:hover::before{width:1.5rem}
+.social li+li{margin-top:.5rem}
+.copy{font-size:var(--fs-eyebrow);letter-spacing:.08em;color:var(--muted)}
+
+/* sticky mobile bar */
+.m-bar{position:fixed;z-index:45;inset-inline:0;bottom:0;display:flex;gap:.5rem;padding:.6rem var(--gutter) calc(.6rem + env(safe-area-inset-bottom));background:rgba(8,8,10,.9);backdrop-filter:blur(10px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .5s var(--expo)}
+.m-bar.in{transform:none}
+.m-bar a{height:3.25rem;border-radius:.9rem;display:inline-flex;align-items:center;justify-content:center}
+.m-bar .ico{flex:0 0 3.25rem;border:1px solid var(--line-strong)}
+.m-bar .ico svg{width:1.25rem;height:1.25rem}
+.m-bar .go{flex:1;background:var(--accent);color:var(--background);font-weight:700;font-size:1.05rem}
+@media (min-width:768px){.m-bar{display:none}}
+@media (max-width:767px){body{padding-bottom:4.5rem}}
+
+@media (max-width:639px){.hero{min-height:max(100svh,44rem)}.hero-name{bottom:4.5rem;transform:none;font-size:10.5rem}.portrait-wrap{height:42vh}.hero-fade{height:12vh}}
+@media (prefers-reduced-motion:reduce){
+  #preloader{display:none}
+  .mq-track{animation:none}
+  .ln>span,.reveal,.letter,.m-menu a,.portrait-wrap img{transition:none!important;transform:none!important;opacity:1!important}
+  .scroll-cue{opacity:1}
+}
+</style>
+</head>
+<body class="no-scroll">
+
+<div id="preloader" aria-hidden="true">
+  <div class="pl-label pl-brand">יעקב אלבז · מספרת גברים</div>
+  <div class="pl-label pl-count"><span id="plNum">0</span><span class="accent">%</span></div>
+</div>
+
+<header class="site-nav" id="siteNav">
+  <nav aria-label="ראשי">
+    <a href="#top" class="logo" data-scroll>
+      <span class="mono" aria-hidden="true">יא</span>
+      <span class="logo-name">יעקב אלבז · אזור</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#works" data-scroll>עבודות</a></li>
+      <li><a href="#reels" data-scroll>בתנועה</a></li>
+      <li><a href="#prices" data-scroll>מחירון</a></li>
+      <li><a href="#hours" data-scroll>שעות ומיקום</a></li>
+    </ul>
+    <a class="nav-cta" data-link="book" href="#book">קביעת תור</a>
+    <button class="burger" id="burger" aria-label="פתיחת תפריט" aria-expanded="false"><i></i><i></i><i></i></button>
+  </nav>
+</header>
+<div class="m-menu" id="mMenu" aria-hidden="true">
+  <ul>
+    <li><a href="#works" data-scroll style="--d:120ms">עבודות</a></li>
+    <li><a href="#reels" data-scroll style="--d:180ms">בתנועה</a></li>
+    <li><a href="#prices" data-scroll style="--d:240ms">מחירון</a></li>
+    <li><a href="#hours" data-scroll style="--d:300ms">שעות ומיקום</a></li>
+    <li><a href="#book" data-link="book" class="m-cta" style="--d:360ms">קביעת תור</a></li>
+  </ul>
+</div>
+
+<main style="position:relative;width:100%;overflow-x:hidden">
+
+  <section class="hero" id="top">
+    <div class="hero-top">
+      <h2 class="roles" id="roles" aria-label="פייד, עיצוב, צבע, ילדים">
+        <span class="ln"><span style="--d:0ms">פייד.</span></span>
+        <span class="ln"><span style="--d:80ms">עיצוב.</span></span>
+        <span class="ln"><span style="--d:160ms">צבע.</span></span>
+        <span class="ln"><span style="--d:240ms">ילדים.</span></span>
+      </h2>
+      <div class="hero-desc reveal" id="heroDesc" style="--y:16px">
+        <p>מספרת גברים באזור. פיידים מדויקים, עיצובים בתער וצבע. קובעים תור בקליק ויושבים ישר על הכיסא.</p>
+        <div class="btn-row">
+          <a class="btn btn-accent" data-link="book" href="#book">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+            קביעת תור
+          </a>
+          <a class="btn btn-ghost" data-link="whatsapp" href="https://wa.me/972525465118">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg>
+            וואטסאפ
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <h1 class="hero-name" id="heroName" aria-label="יעקב אלבז">
+      <span class="nl" data-letters data-base="0">יעקב</span>
+      <span class="nl" data-letters data-base="240">אלבז</span>
+    </h1>
+
+    <div class="portrait-wrap">
+      <img src="media/portrait.webp" alt="יעקב אלבז, ספר גברים" width="743" height="1042" fetchpriority="high">
+    </div>
+    <div class="hero-fade"></div>
+    <div class="scroll-cue" id="scrollCue">גללו למטה</div>
+  </section>
+
+  <section class="marquee" aria-label="השירותים שלנו">
+    <div class="mq-track" id="mqTrack"></div>
+  </section>
+
+  <!-- WORKS -->
+  <section class="section" id="works">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">מהכיסא של יעקב</div>
+        <h2 class="h-sec io-lines"><span class="ln"><span>העבודות מדברות.</span></span></h2>
+      </div>
+      <a class="head-label" data-link="instagram" href="https://www.instagram.com/yakov_elbaz11/" style="direction:rtl">עוד עבודות באינסטגרם ↖</a>
+    </div>
+    <ul class="works" id="works-list"></ul>
+  </section>
+
+  <!-- REELS -->
+  <section class="section" id="reels" style="padding-top:0">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">בתנועה</div>
+        <h2 class="h-sec io-lines"><span class="ln"><span>ככה זה נראה מקרוב.</span></span></h2>
+      </div>
+    </div>
+    <ul class="reels" id="reels-list"></ul>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <div class="grid12">
+      <div class="c6">
+        <div class="eyebrow">למה אצלנו</div>
+        <h2 class="h-sec io-lines">
+          <span class="ln"><span style="--d:0ms">מדויק. מהיר.</span></span>
+          <span class="ln"><span style="--d:90ms">בלי לחכות בתור.</span></span>
+        </h2>
+        <p class="lead reveal io">תספורת טובה מתחילה בתור שמגיע בזמן. קובעים באיזי, מקבלים תזכורת, ונכנסים ישר לכיסא של יעקב.</p>
+      </div>
+      <ul class="c6 principles">
+        <li class="reveal io" style="--d:0ms"><span class="p-num">01</span><div><h3>עיצובים בתער</h3><p>קווים, כוכבים ולבבות. כל עיצוב נעשה ביד, מותאם לתספורת.</p></div></li>
+        <li class="reveal io" style="--d:90ms"><span class="p-num">02</span><div><h3>צבע לשיער</h3><p>פלטינה, בלונד וצבעים נועזים, בנוסף לכל סוגי התספורות.</p></div></li>
+        <li class="reveal io" style="--d:180ms"><span class="p-num">03</span><div><h3>מתאים לילדים</h3><p>אבא והבן באותו ביקור. תספורת ילדים עד גיל 12 ב־₪50.</p></div></li>
+        <li class="reveal io" style="--d:270ms"><span class="p-num">04</span><div><h3>חניה חינם</h3><p>בלי לחפש חניה ובלי לשלם. מגיעים ונכנסים.</p></div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="section" id="prices">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">מחירון</div>
+        <h2 class="h-sec io-lines"><span class="ln"><span>פשוט וברור.</span></span></h2>
+      </div>
+    </div>
+    <dl class="prices">
+      <div class="reveal io" style="--d:0ms"><dd>₪60</dd><dt>תספורת גברים</dt></div>
+      <div class="reveal io" style="--d:110ms"><dd>₪50</dd><dt>ילד עד גיל 12</dt></div>
+      <div class="reveal io" style="--d:220ms"><dd class="tbd">לפי דרישה</dd><dt>צבע לשיער</dt></div>
+      <div class="reveal io" style="--d:330ms"><dd class="tbd">לפי דרישה</dd><dt>עיצוב בתער</dt></div>
+    </dl>
+  </section>
+
+  <!-- HOURS & LOCATION -->
+  <section class="section" id="hours">
+    <div class="head-row">
+      <div>
+        <div class="eyebrow">שעות ומיקום</div>
+        <h2 class="h-sec io-lines"><span class="ln"><span>מתי ואיפה.</span></span></h2>
+      </div>
+    </div>
+    <div class="grid12" style="margin-top:4rem">
+      <ul class="c7 hours">
+        <li class="reveal io" style="--d:0ms"><span class="day">ראשון – חמישי</span><span class="time">11:00 – 20:00</span></li>
+        <li class="reveal io" style="--d:90ms"><span class="day">שישי</span><span class="time">09:30 – 13:30</span></li>
+        <li class="reveal io closed" style="--d:180ms"><span class="day">שבת</span><span class="time">סגור</span></li>
+      </ul>
+      <div class="c5 loc reveal io" style="--d:120ms">
+        <div class="addr">אזור<br><span class="muted" style="font-size:var(--fs-body);font-weight:400">חניה חינם ללקוחות</span></div>
+        <figure class="liquid loc-photo" role="img" aria-label="עבודה מהמספרה" data-liquid="22">
+          <img class="media" src="media/w6.webp" alt="" loading="lazy"><div class="veil"></div><div class="glow"></div><div class="vig"></div>
+        </figure>
+        <div class="btn-row">
+          <a class="btn btn-ghost" data-link="waze" href="https://waze.com/ul?q=%D7%99%D7%A2%D7%A7%D7%91%20%D7%90%D7%9C%D7%91%D7%96%20%D7%90%D7%96%D7%95%D7%A8&navigate=yes">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+            ניווט ב־Waze
+          </a>
+          <a class="btn btn-ghost" href="tel:0525465118">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            052-546-5118
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOK -->
+  <footer class="section" id="book" style="padding-bottom:0">
+    <div class="eyebrow">קביעת תור</div>
+    <h2 class="h-sec io-lines" style="max-width:18ch">
+      <span class="ln"><span style="--d:0ms">הגיע הזמן</span></span>
+      <span class="ln"><span style="--d:90ms" class="accent">לתספורת?</span></span>
+    </h2>
+    <p class="lead reveal io">התורים מתמלאים מהר לקראת סוף השבוע. שריינו מקום עכשיו, זה לוקח 20 שניות.</p>
+    <a class="big-link reveal io" data-link="book" href="#book"><span>קביעת תור באיזי</span><span class="arr" aria-hidden="true">↖</span></a>
+    <div class="contact-sub reveal io" style="--d:120ms">
+      <span>טלפון: <a href="tel:0525465118">052-546-5118</a></span>
+      <span>או בוואטסאפ: <a data-link="whatsapp" href="https://wa.me/972525465118">שלחו הודעה</a></span>
+    </div>
+
+    <div class="foot">
+      <div class="c6">
+        <p class="sig">יעקב אלבז</p>
+        <p class="copy" style="margin-top:1rem">מספרת גברים · אזור</p>
+      </div>
+      <nav class="c3" aria-label="רשתות">
+        <ul class="social">
+          <li><a data-link="instagram" href="#" target="_blank" rel="noreferrer noopener">אינסטגרם</a></li>
+          <li><a data-link="tiktok" href="https://www.tiktok.com/@Yakovelbaz" target="_blank" rel="noreferrer noopener">טיקטוק</a></li>
+          <li><a data-link="facebook" href="https://www.facebook.com/share/19Ri8MxW1D/" target="_blank" rel="noreferrer noopener">פייסבוק</a></li>
+          <li><a data-link="whatsapp" href="https://wa.me/972525465118" target="_blank" rel="noreferrer noopener">וואטסאפ</a></li>
+        </ul>
+      </nav>
+      <p class="c3 copy">© <span id="yr">2026</span> יעקב אלבז<br>נבנה ע״י Digital Frame</p>
+    </div>
+  </footer>
+</main>
+
+<div class="m-bar" id="mBar">
+  <a class="ico" href="tel:0525465118" aria-label="חיוג"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></a>
+  <a class="ico" data-link="whatsapp" href="https://wa.me/972525465118" aria-label="וואטסאפ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 1-13.5 7.8L3 21l1.2-4.5A9 9 0 1 1 21 12z"/></svg></a>
+  <a class="go" data-link="book" href="#book">קביעת תור</a>
+</div>
+
+<script type="module">
+/* ===== לינקים: למלא את איזי ואינסטגרם כשיש ===== */
+const LINKS = {
+  book: "https://easy.co.il/page/10168930",
+  instagram: "https://www.instagram.com/yakov_elbaz11/",
+  tiktok: "https://www.tiktok.com/@Yakovelbaz",
+  facebook: "https://www.facebook.com/share/19Ri8MxW1D/",
+  whatsapp: "https://wa.me/972525465118?text=" + encodeURIComponent("היי יעקב, אשמח לקבוע תור לתספורת"),
+  waze: null
+};
+document.querySelectorAll("[data-link]").forEach(a => {
+  const k = a.dataset.link; let url = LINKS[k];
+  if (k === "book" && !url) url = LINKS.whatsapp;
+  if ((k === "instagram" || k === "tiktok") && !url) { a.closest("li")?.remove(); return; }
+  if (url) { a.href = url; a.target = "_blank"; a.rel = "noreferrer noopener"; }
+});
+document.getElementById("yr").textContent = new Date().getFullYear();
+
+function applyAdaptiveGrid(){
+  const w = innerWidth, r = ((1920 - w) / 1920) * 100 * 0.6666, s = 16 - (16 * r) / 100;
+  if (s > 16) document.documentElement.style.fontSize = s + "px";
+  else document.documentElement.style.removeProperty("font-size");
+}
+applyAdaptiveGrid(); addEventListener("resize", applyAdaptiveGrid);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+/* marquee */
+const words = ["פייד מושלם","עיצובים בתער","צבע לשיער","תספורת ילדים","חניה חינם","בלי לחכות בתור"];
+const track = document.getElementById("mqTrack");
+[...words, ...words].forEach(w => { const d = document.createElement("div"); d.className = "mq-item"; d.innerHTML = `<span></span>`; d.firstChild.textContent = w; track.appendChild(d); });
+
+/* works */
+const works = [
+  {img:"media/w1.webp", name:"פייד + עיצוב כוכב", tag:"עיצוב"},
+  {img:"media/w2.webp", name:"צבע · לבבות ורודים", tag:"צבע"},
+  {img:"media/w3.webp", name:"פייד לתלתלים", tag:"פייד"},
+  {img:"media/w4.webp", name:"פלטינה + כוכב", tag:"צבע"},
+  {img:"media/w5.webp", name:"טייפר מתולתל", tag:"פייד"},
+  {img:"media/w6.webp", name:"מאלט מודרני", tag:"סטייל"}
+];
+const wl = document.getElementById("works-list");
+works.forEach((w, i) => {
+  const li = document.createElement("li");
+  li.className = "reveal io work"; li.style.setProperty("--y","60px");
+  li.style.setProperty("--d", (i % 3) * 120 + "ms");
+  li.innerHTML = `<article>
+    <figure class="liquid" role="img" style="aspect-ratio:4/5;width:100%" data-liquid="28">
+      <img class="media" alt="" loading="lazy"><div class="veil"></div><div class="glow"></div><div class="vig"></div>
+    </figure>
+    <div class="work-meta"><h3></h3><span class="tag"></span></div></article>`;
+  li.querySelector("img").src = w.img;
+  li.querySelector("h3").textContent = w.name;
+  li.querySelector(".tag").textContent = w.tag;
+  li.querySelector("figure").setAttribute("aria-label", w.name);
+  wl.appendChild(li);
+});
+
+/* reels */
+const reels = ["596","597","613","610"];
+const rl = document.getElementById("reels-list");
+reels.forEach((r, i) => {
+  const li = document.createElement("li");
+  li.className = "reveal io"; li.style.setProperty("--y","60px"); li.style.setProperty("--d", i*100 + "ms");
+  li.innerHTML = `<div class="reel"><video muted loop playsinline preload="none" poster="media/r${r}.jpg" src="media/r${r}.mp4" aria-label="סרטון תספורת"></video></div>`;
+  rl.appendChild(li);
+});
+const vio = new IntersectionObserver(es => es.forEach(e => {
+  const v = e.target; if (reduce) return;
+  if (e.isIntersecting) { v.play().catch(()=>{}); } else v.pause();
+}), {threshold:.25});
+document.querySelectorAll(".reel video").forEach(v => vio.observe(v));
+
+/* hero letters */
+document.querySelectorAll("[data-letters]").forEach(el => {
+  const base = +el.dataset.base, txt = el.textContent; el.textContent = "";
+  [...txt].forEach((ch, i) => { const s = document.createElement("span"); s.className = "letter"; s.textContent = ch; s.style.setProperty("--d", (base + i*52) + "ms"); el.appendChild(s); });
+});
+
+/* liquid hover */
+let fid = 0;
+const canHover = matchMedia("(hover:hover) and (min-width:769px)").matches;
+document.querySelectorAll(".liquid").forEach(fig => {
+  const id = "lq" + (fid++), max = +(fig.dataset.liquid || 22);
+  fig.insertAdjacentHTML("afterbegin", `<svg class="flt" aria-hidden="true"><filter id="${id}"><feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1"/></filter></svg>`);
+  if (!canHover || reduce) return;
+  const target = fig.querySelector(".media"); if (target) target.style.filter = `url(#${id})`;
+  const turb = fig.querySelector("feTurbulence"), disp = fig.querySelector("feDisplacementMap");
+  let x = 0, v = 0, goal = 0, raf = 0;
+  const step = () => {
+    const k = 140, c = 13, dt = 1/60;
+    const a = -k*(x-goal) - c*v; v += a*dt; x += v*dt;
+    disp.setAttribute("scale", (1 + x*(max-1)).toFixed(2));
+    turb.setAttribute("baseFrequency", (0.009 + x*0.013).toFixed(4));
+    if (Math.abs(v) > 1e-3 || Math.abs(x-goal) > 1e-3) raf = requestAnimationFrame(step); else raf = 0;
+  };
+  const go = g => { goal = g; if (!raf) raf = requestAnimationFrame(step); };
+  fig.addEventListener("mouseenter", () => go(1));
+  fig.addEventListener("mouseleave", () => go(0));
+});
+
+/* in-view reveals */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return;
+  e.target.classList.add(e.target.classList.contains("io-lines") ? "play" : "in");
+  io.unobserve(e.target);
+}), {threshold:0});
+document.querySelectorAll(".io, .io-lines").forEach(el => io.observe(el));
+
+/* Lenis */
+let lenis = null;
+try {
+  const { default: Lenis } = await import("https://cdn.jsdelivr.net/npm/lenis@1.3.19/dist/lenis.mjs");
+  lenis = new Lenis({ smoothWheel: true });
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); }; requestAnimationFrame(raf);
+} catch (e) {}
+
+const scrollToEl = el => lenis ? lenis.scrollTo(el, { offset: -20 }) : el.scrollIntoView({ behavior: "smooth" });
+document.querySelectorAll("a[data-scroll], a[href^='#']").forEach(a => a.addEventListener("click", ev => {
+  const h = a.getAttribute("href"); if (!h || !h.startsWith("#")) return;
+  const t = h === "#top" ? document.body : document.querySelector(h); if (!t) return;
+  ev.preventDefault(); closeMenu(); scrollToEl(t);
+}));
+
+const nav = document.getElementById("siteNav");
+const onScroll = () => nav.classList.toggle("scrolled", scrollY > 40);
+addEventListener("scroll", onScroll, { passive: true }); onScroll();
+const burger = document.getElementById("burger"), menu = document.getElementById("mMenu");
+function closeMenu(){ burger.classList.remove("open"); menu.classList.remove("open"); burger.setAttribute("aria-expanded","false"); menu.setAttribute("aria-hidden","true"); lenis?.start(); }
+burger.addEventListener("click", () => {
+  if (menu.classList.contains("open")) return closeMenu();
+  burger.classList.add("open"); menu.classList.add("open"); burger.setAttribute("aria-expanded","true"); menu.setAttribute("aria-hidden","false"); lenis?.stop();
+});
+
+/* preloader → hero */
+const pre = document.getElementById("preloader"), num = document.getElementById("plNum");
+function heroIn(){
+  document.body.classList.remove("no-scroll");
+  lenis?.start();
+  const at = (ms, fn) => setTimeout(fn, ms);
+  at(0, () => document.getElementById("heroName").classList.add("play"));
+  at(150, () => document.getElementById("top").classList.add("on"));
+  at(200, () => document.getElementById("roles").classList.add("play"));
+  at(400, () => document.getElementById("heroDesc").classList.add("in"));
+  at(900, () => { document.getElementById("scrollCue").classList.add("in"); document.getElementById("mBar").classList.add("in"); });
+}
+let seen = false; try { seen = sessionStorage.getItem("ye_seen") === "1"; sessionStorage.setItem("ye_seen","1"); } catch(e) {}
+if (reduce || seen) {
+  pre.classList.add("done"); pre.style.display = "none"; heroIn();
+} else {
+  lenis?.stop(); scrollTo(0,0);
+  const D = 1100, t0 = performance.now();
+  const tick = now => {
+    const p = Math.min(1, (now - t0) / D), e = 1 - Math.pow(1 - p, 2);
+    num.textContent = Math.round(e * 100);
+    if (p < 1) return requestAnimationFrame(tick);
+    pre.classList.add("fade");
+    setTimeout(() => {
+      pre.classList.add("wipe");
+      setTimeout(heroIn, 250);
+      pre.addEventListener("transitionend", () => pre.classList.add("done"), { once: true });
+    }, 500);
+  };
+  requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
