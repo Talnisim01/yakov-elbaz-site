@@ -172,7 +172,8 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto!
 
 /* liquid image */
 .liquid{position:relative;overflow:hidden;border-radius:.125rem;background:radial-gradient(130% 130% at 30% 15%,var(--surface-2),var(--background))}
-.liquid .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.liquid .media{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--expo)}
+.liquid:hover .media{transform:scale(1.05)}
 .liquid .veil{position:absolute;inset:0;background:var(--background);mix-blend-mode:color;opacity:.88;transition:opacity .38s ease-out;pointer-events:none}
 .liquid .glow{position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,color-mix(in srgb,var(--accent) 35%,transparent) 50%,transparent 70%);opacity:0;transition:opacity .34s ease-out;pointer-events:none}
 .liquid .vig{position:absolute;inset:0;background:radial-gradient(120% 120% at 50% 120%,color-mix(in srgb,#08080a 70%,transparent),transparent 60%);pointer-events:none}
@@ -545,8 +546,9 @@ document.querySelectorAll(".liquid").forEach(fig => {
     if (Math.abs(v) > 1e-3 || Math.abs(x-goal) > 1e-3) raf = requestAnimationFrame(step); else raf = 0;
   };
   const go = g => { goal = g; if (!raf) raf = requestAnimationFrame(step); };
-  fig.addEventListener("mouseenter", () => go(1));
-  fig.addEventListener("mouseleave", () => go(0));
+  let settle = 0;
+  fig.addEventListener("mouseenter", () => { go(1); clearTimeout(settle); settle = setTimeout(() => go(0), 550); });
+  fig.addEventListener("mouseleave", () => { clearTimeout(settle); go(0); });
 });
 
 /* in-view reveals */
